@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wordloop: an original word-chain game. Chain words letter to letter, chase wild letters, beat the clock.">
+<title>Wordloop — Chain the Letters</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" aria-label="Wordloop game">
+  <header class="topbar">
+    <h1 class="logo">WORD<span>LOOP</span></h1>
+    <div class="hud" role="status">
+      <div class="hud-box"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">Streak</span><span id="hud-streak" class="hud-value">×1.0</span></div>
+      <div class="hud-box"><span class="hud-label">Lives</span><span id="hud-lives" class="hud-value">♥♥♥</span></div>
+      <div class="hud-box"><span class="hud-label">Round</span><span id="hud-round" class="hud-value">1</span></div>
+    </div>
+  </header>
+
+  <div class="timer-track" aria-hidden="true"><div id="timer-bar" class="timer-bar"></div></div>
+  <p id="timer-text" class="timer-text">90s</p>
+
+  <section id="screen-start" class="screen">
+    <h2>How to play</h2>
+    <ul class="rules">
+      <li>The game shows a word. Type a new word that <strong>starts with the last letter</strong> of the word before it.</li>
+      <li>Example: <em>apple → elephant → tiger → rabbit…</em> the chain never breaks.</li>
+      <li>Every word must be a real English word of <strong>3+ letters</strong> and cannot repeat.</li>
+      <li>Longer words and rare letters (J Q X Z K) score more. Each good word adds <strong>+3 seconds</strong>.</li>
+      <li>Every 5th word is a <strong>WILD word</strong>: it must contain the glowing letter and scores <strong>double</strong>.</li>
+      <li>Three wrong words end the round. Chain as many words as you can before time runs out!</li>
+    </ul>
+    <p class="controls"><strong>Controls:</strong> type on your keyboard, press <kbd>Enter</kbd> to play a word, <kbd>Backspace</kbd> to delete. Or tap the letter keys below.</p>
+    <button id="btn-start" class="big-btn" type="button">Start round 1</button>
+  </section>
+
+  <section id="screen-play" class="screen hidden">
+    <p class="prompt-label">Last word in the chain:</p>
+    <div id="current-word" class="current-word" aria-live="polite">—</div>
+    <p id="next-letter-hint" class="next-hint"></p>
+    <div id="wild-banner" class="wild-banner hidden"></div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+    <form id="word-form" autocomplete="off">
+      <input id="word-input" type="text" inputmode="text" autocapitalize="none"
+             placeholder="Type the next word…" aria-label="Type the next word">
+      <button id="btn-play" type="submit" class="play-btn">Play word ⏎</button>
+    </form>
+    <div id="chain" class="chain" aria-label="Words played so far"></div>
+  </section>
+
+  <section id="screen-end" class="screen hidden">
+    <h2 id="end-title">Round over!</h2>
+    <div id="end-stats" class="end-stats"></div>
+    <div id="end-chain" class="chain"></div>
+    <button id="btn-next" class="big-btn" type="button">Play next round</button>
+    <button id="btn-restart" class="ghost-btn" type="button">Restart from round 1</button>
+  </section>
+
+  <div id="keys" class="keys" aria-label="On-screen letter keys"></div>
+  <footer class="foot">Wordloop — an original word-chain game. No network, no installs: just letters.</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
